@@ -112,7 +112,7 @@
               <p class="kicker">CHARACTER PROMPT</p>
               <h2>固定角色長相</h2>
             </div>
-            <p>網站不呼叫 API。按下按鈕後，提示詞會複製到剪貼簿並開啟 ChatGPT。</p>
+            <p>網站不呼叫 API。按下按鈕後會開啟 ChatGPT 並帶入提示詞，同時把草圖放入圖片剪貼簿。</p>
           </div>
 
           <figure class="example-board turnaround-example">
@@ -132,7 +132,7 @@
                   <option value="整理成兒童繪本角色設定圖，保留原始角色比例與筆觸">兒童繪本感</option>
                 </select>
               </label>
-              <div class="upload-reminder ready" id="drawingReminder">目前使用手繪草圖範例。前往 ChatGPT 後可上傳範例，或換成自己的圖片。</div>
+              <div class="upload-reminder ready" id="drawingReminder">目前使用手繪草圖範例。按下開啟按鈕後，到 ChatGPT 貼上一次即可附加圖片。</div>
             </div>
             <label class="prompt-output">角色三視圖提示詞
               <textarea id="characterPrompt" rows="16"></textarea>
@@ -142,9 +142,9 @@
           <div class="action-row">
             <button class="button red" id="refreshCharacterPrompt" type="button">更新提示詞</button>
             <button class="button white" data-copy="characterPrompt" type="button">複製提示詞</button>
-            <button class="button blue open-chatgpt" data-prompt="characterPrompt" type="button">複製並開啟 ChatGPT ↗</button>
+            <button class="button blue open-chatgpt" data-prompt="characterPrompt" data-image="drawing" type="button">帶入草圖與提示詞 ↗</button>
           </div>
-          <p class="status-line" id="characterStatus" aria-live="polite">到 ChatGPT 後，上傳剛才的手繪圖，再貼上提示詞。</p>
+          <p class="status-line" id="characterStatus" aria-live="polite">開啟後提示詞會自動帶入；到 ChatGPT 按一次貼上即可附加草圖。</p>
         </div>
       </section>
 

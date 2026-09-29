@@ -158,14 +158,29 @@ $$('[data-copy]').forEach((button) => button.addEventListener("click", async () 
   logPromptUse(button.dataset.copy, "copy");
 }));
 $$('.open-chatgpt').forEach((button) => button.addEventListener("click", async () => {
-  await copyText(button.dataset.prompt);
-  logPromptUse(button.dataset.prompt, "copy_open_chatgpt");
-  window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+  const promptId = button.dataset.prompt;
+  const prompt = $(`#${promptId}`).value;
+  const imageCopyPromise = button.dataset.image === "drawing"
+    ? copyDrawingToClipboard().then(() => true).catch(() => false)
+    : Promise.resolve(false);
+  const chatWindow = window.open("about:blank", "_blank");
+  if (chatWindow) chatWindow.opener = null;
+  const imageCopied = await imageCopyPromise;
+  logPromptUse(promptId, imageCopied ? "open_chatgpt_prompt_image_clipboard" : "open_chatgpt_prefilled");
+  const chatUrl = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+  if (chatWindow) chatWindow.location.replace(chatUrl);
+  else window.location.href = chatUrl;
   const statusId = button.dataset.status || (button.dataset.prompt === "characterPrompt" ? "characterStatus" : "gridStatus");
   const status = $(`#${statusId}`);
-  status.textContent = button.dataset.prompt === "productPrompt"
-    ? "已複製。請在 ChatGPT 貼上提示詞並送出，再將內容填入四個欄位。"
-    : "已複製。請在 ChatGPT 上傳參考圖片、貼上提示詞並送出。";
+  if (promptId === "characterPrompt") {
+    status.textContent = imageCopied
+      ? "提示詞已帶入，草圖已放入剪貼簿。到 ChatGPT 按一次貼上，再送出。"
+      : "提示詞已帶入。瀏覽器未允許圖片剪貼簿，請在 ChatGPT 手動上傳草圖。";
+  } else if (promptId === "productPrompt") {
+    status.textContent = "提示詞已帶入 ChatGPT；完成後將內容填入四個欄位。";
+  } else {
+    status.textContent = "提示詞已帶入 ChatGPT；請確認角色三視圖已附加後再送出。";
+  }
 }));
 
 $$('[data-jump]').forEach((button) => button.addEventListener("click", () => {
@@ -192,10 +207,38 @@ function loadImageFile(file) {
 function loadImageUrl(src) {
   return new Promise((resolve, reject) => {
     const image = new Image();
+    image.crossOrigin = "anonymous";
     image.onload = () => resolve(image);
     image.onerror = reject;
     image.src = src;
   });
+}
+
+function canvasToBlob(canvas, type = "image/png") {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("無法轉換圖片")), type);
+  });
+}
+
+async function drawingClipboardBlob() {
+  const image = state.drawing
+    ? await loadImageFile(state.drawing)
+    : await loadImageUrl($("#drawingPreview").currentSrc || $("#drawingPreview").src);
+  const maxSide = 2048;
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvasToBlob(canvas);
+}
+
+async function copyDrawingToClipboard() {
+  if (!window.ClipboardItem || !navigator.clipboard?.write) {
+    throw new Error("這個瀏覽器不支援圖片剪貼簿");
+  }
+  const blobPromise = drawingClipboardBlob();
+  await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
 }
 
 $("#drawingInput").addEventListener("change", async (event) => {
@@ -208,7 +251,7 @@ $("#drawingInput").addEventListener("change", async (event) => {
   $("#drawingEmpty").style.display = "none";
   const reminder = $("#drawingReminder");
   reminder.classList.add("ready");
-  reminder.textContent = `已選擇 ${file.name}。為保護圖片，網站不會自動傳給 ChatGPT，請在新分頁手動上傳。`;
+  reminder.textContent = `已選擇 ${file.name}。按下開啟按鈕後，到 ChatGPT 貼上一次即可附加圖片。`;
 });
 
 const gridCanvas = $("#gridCanvas");
