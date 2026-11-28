@@ -7,11 +7,14 @@
     <title>GPT 專題網站上架課</title>
     <link rel="stylesheet" href="/tutorial/line-sticker/styles.css?v=20260911-5" />
     <link rel="stylesheet" href="/tutorial/line-sticker/site/styles.css?v=20260911-3" />
+    <link rel="stylesheet" href="/tutorial/line-sticker/orange-cat.css?v=20261128" />
+    <meta name="theme-color" content="#fffdf5" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/tutorial/line-sticker"><span class="brand-shape" aria-hidden="true"></span>← 九宮格貼圖課堂</a>
+      <a class="brand" href="/tutorial/line-sticker"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path d="M6 16L5 3L17 10Q24 7 31 11L41 4L39 20Q44 39 23 39Q3 39 6 16Z" fill="#ff9a45" stroke="currentColor" stroke-width="2"/><ellipse cx="17" cy="21" rx="7" ry="8" fill="white" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="21" rx="5" ry="6" fill="white" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="31" cy="21" r="2" fill="currentColor"/><path d="M23 30L26 29L25 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>九宮格貼圖課堂</a>
       <div class="course-name">研習第 2 頁（共 2 頁）｜GPT 網站設計與上架</div>
+      <nav class="brand-nav" aria-label="CodingLu 導覽"><a href="https://codinglu.tw/">回 CodingLu</a><a href="https://codinglu.tw/account">會員中心</a></nav>
       <div class="class-clock"><span>60</span><small>分鐘課程</small></div>
     </header>
 
@@ -96,7 +99,7 @@
           <div class="action-row">
             <button class="button red" id="refreshWebsitePrompt" type="button">更新提示詞</button>
             <button class="button white" id="copyWebsitePrompt" type="button">複製提示詞</button>
-            <button class="button blue" id="openChatGPT" type="button">複製並開啟 ChatGPT ↗</button>
+            <button class="button blue" id="openChatGPT" type="button">複製並開啟 ChatGPT</button>
           </div>
           <p class="status-line" id="promptStatus">複製後，請在 ChatGPT 一起上傳 01.png 到 08.png，讓 GPT 看過貼圖再選擇。</p>
         </div>
@@ -104,8 +107,8 @@
 
       <section class="handoff-band">
         <strong>02｜20–30 MIN</strong>
-        <span>上傳八張貼圖並貼上提示詞 → GPT 挑選適合圖片 → 複製完整 HTML 回來確認</span>
-        <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">開啟 ChatGPT ↗</a>
+        <span>上傳八張貼圖並貼上提示詞 GPT 挑選適合圖片 複製完整 HTML 回來確認</span>
+        <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">開啟 ChatGPT</a>
       </section>
 
       <section class="local-section" id="localCheck">
@@ -166,12 +169,13 @@
         <div class="privacy-note"><strong>公開前檢查</strong><span>不要放真實全名、學校班級、住址、電話、帳號密碼或可辨識個人的照片。</span></div>
         <div class="publish-actions">
           <button class="button red" id="downloadSite" type="button">下載 GPT 網站 ZIP</button>
-          <a class="button blue button-link" href="https://vercel.com/drop" target="_blank" rel="noreferrer">開啟 Vercel Drop ↗</a>
-          <a class="button white button-link" href="https://vercel.com/kb/guide/google-stitch-vercel-drop" target="_blank" rel="noreferrer">官方上架教學 ↗</a>
+          <a class="button blue button-link" href="https://vercel.com/drop" target="_blank" rel="noreferrer">開啟 Vercel Drop</a>
+          <a class="button white button-link" href="https://vercel.com/kb/guide/google-stitch-vercel-drop" target="_blank" rel="noreferrer">官方上架教學</a>
         </div>
         <label class="publish-check"><input type="checkbox" /> 我已在本地確認桌面與手機畫面，再進行公開上架。</label>
       </section>
     </main>
+    <footer class="brand-footer"><a href="https://codinglu.tw/"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path d="M6 16L5 3L17 10Q24 7 31 11L41 4L39 20Q44 39 23 39Q3 39 6 16Z" fill="#ff9a45" stroke="currentColor" stroke-width="2"/><ellipse cx="17" cy="21" rx="7" ry="8" fill="white" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="21" rx="5" ry="6" fill="white" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="31" cy="21" r="2" fill="currentColor"/><path d="M23 30L26 29L25 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><strong>阿盧老師 Coding 嚕</strong></a><span>一點好奇，一點搞怪，很多動手做。</span><a href="/tutorial/line-sticker/site">繼續製作作品網站</a></footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="/tutorial/line-sticker/site/script.js?v=20260911-3"></script>
   </body>

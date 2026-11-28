@@ -137,3 +137,9 @@ GitHub 更新後，可使用 Vercel 專案自動部署；學生的單頁成果�
 
 - `https://codinglu.tw/tutorial/line-sticker`
 - `https://codinglu.tw/tutorial/line-sticker/site`
+
+## 橘貓品牌樣式
+
+兩頁課堂共用 `orange-cat.css`，沿用 CodingLu 的奶油底、黑框、萊姆綠、粉紅與橘色。`assets/codinglu-mascot.webp` 重用官網既有橘貓主視覺，導覽列與頁尾使用同系列 SVG 標誌。原有課堂範例、學生圖片、提示詞內容、圖片處理和打包邏輯不變。
+
+會員入口連至官網 `/account`。本次只更新視覺，沒有新增子網域自動登入或將學生圖片上傳至伺服器。

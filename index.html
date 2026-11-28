@@ -6,19 +6,22 @@
     <meta name="description" content="一小時完成 AI 九宮格角色與八張 LINE 貼圖的課堂工具" />
     <title>九宮格貼圖課堂</title>
     <link rel="stylesheet" href="/tutorial/line-sticker/styles.css?v=20260911-5" />
+    <link rel="stylesheet" href="/tutorial/line-sticker/orange-cat.css?v=20261128" />
+    <meta name="theme-color" content="#fffdf5" />
   </head>
   <body>
     <a class="market-banner" href="https://creator.line.me/zh-hant/" target="_blank" rel="noreferrer">
       <span class="market-label">LINE CREATORS MARKET</span>
       <strong>用 LINE 貼圖推廣你的專題</strong>
-      <span class="market-action">前往原創市集 ↗</span>
+      <span class="market-action">前往原創市集</span>
     </a>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="回到課程頂端">
-        <span class="brand-shape" aria-hidden="true"></span>
+        <svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path d="M6 16L5 3L17 10Q24 7 31 11L41 4L39 20Q44 39 23 39Q3 39 6 16Z" fill="#ff9a45" stroke="currentColor" stroke-width="2"/><ellipse cx="17" cy="21" rx="7" ry="8" fill="white" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="21" rx="5" ry="6" fill="white" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="31" cy="21" r="2" fill="currentColor"/><path d="M23 30L26 29L25 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         九宮格貼圖課堂
       </a>
-      <a class="next-course-link" href="/tutorial/line-sticker/site">研習第 2 頁（共 2 頁）：作品網站上架 →</a>
+      <a class="next-course-link" href="/tutorial/line-sticker/site">研習第 2 頁（共 2 頁）：作品網站上架</a>
+      <nav class="brand-nav" aria-label="CodingLu 導覽"><a href="https://codinglu.tw/">回 CodingLu</a><a href="https://codinglu.tw/account">會員中心</a></nav>
       <div class="class-clock" aria-label="建議課程時間 60 分鐘">
         <span id="clockValue">60</span>
         <small>分鐘課程</small>
@@ -26,6 +29,22 @@
     </header>
 
     <main id="top">
+      <section class="intro-band">
+        <div class="workshop-hero-copy">
+          <p class="kicker">CODINGLU / 橘貓貼圖工作坊</p>
+          <h1>畫一個角色，<br /><em>完成八張貼圖。</em></h1>
+          <p class="lead">提示詞在這裡準備，圖片交給 ChatGPT 生成，切圖則留在瀏覽器完成。</p>
+          <p class="analytics-disclosure">課程分析說明：點擊複製提示詞時，系統會匿名記錄提示詞類型、內容與操作時間；學生修改的文字會以紅色粗體標示，不記錄姓名或圖片。</p>
+        </div>
+        <figure class="workshop-mascot"><img src="/tutorial/line-sticker/assets/codinglu-mascot.webp" width="1280" height="853" alt="橘貓拿著大鉛筆，和戴皇冠的粉紅小怪獸一起準備創作"><figcaption>讓角色，陪你說話！</figcaption></figure>
+        <div class="route-map" aria-label="課程流程">
+          <button class="route active" type="button" data-jump="draw"><b>01</b><span>畫角色</span><small>10 分</small></button>
+          <button class="route" type="button" data-jump="character"><b>02</b><span>角色設定</span><small>15 分</small></button>
+          <button class="route" type="button" data-jump="grid"><b>03</b><span>九宮格</span><small>15 分</small></button>
+          <button class="route" type="button" data-jump="cut"><b>04</b><span>切成貼圖</span><small>20 分</small></button>
+        </div>
+      </section>
+
       <section class="line-spec-intro" aria-labelledby="lineSpecTitle">
         <div class="line-spec-title">
           <span>LINE CREATORS MARKET</span>
@@ -65,22 +84,7 @@
             <strong>範例：嘉義砂鍋魚湯｜在地美食日常貼圖</strong>
           </div>
         </div>
-        <a class="line-spec-link" href="https://creator.line.me/zh-hant/guideline/sticker/" target="_blank" rel="noreferrer">查看 LINE Creators Market 官方規格 ↗</a>
-      </section>
-
-      <section class="intro-band">
-        <div>
-          <p class="kicker">AI CHARACTER WORKSHOP</p>
-          <h1>畫一個角色，<br />完成八張貼圖。</h1>
-          <p class="lead">提示詞在這裡準備，圖片交給 ChatGPT 生成，切圖則留在瀏覽器完成。</p>
-          <p class="analytics-disclosure">課程分析說明：點擊複製提示詞時，系統會匿名記錄提示詞類型、內容與操作時間；學生修改的文字會以紅色粗體標示，不記錄姓名或圖片。</p>
-        </div>
-        <div class="route-map" aria-label="課程流程">
-          <button class="route active" type="button" data-jump="draw"><b>01</b><span>畫角色</span><small>10 分</small></button>
-          <button class="route" type="button" data-jump="character"><b>02</b><span>角色設定</span><small>15 分</small></button>
-          <button class="route" type="button" data-jump="grid"><b>03</b><span>九宮格</span><small>15 分</small></button>
-          <button class="route" type="button" data-jump="cut"><b>04</b><span>切成貼圖</span><small>20 分</small></button>
-        </div>
+        <a class="line-spec-link" href="https://creator.line.me/zh-hant/guideline/sticker/" target="_blank" rel="noreferrer">查看 LINE Creators Market 官方規格</a>
       </section>
 
       <section class="lesson-section yellow" id="draw" data-step="draw">
@@ -142,7 +146,7 @@
           <div class="action-row">
             <button class="button red" id="refreshCharacterPrompt" type="button">更新提示詞</button>
             <button class="button white" data-copy="characterPrompt" type="button">複製提示詞</button>
-            <button class="button blue open-chatgpt" data-prompt="characterPrompt" data-image="drawing" type="button">帶入草圖與提示詞 ↗</button>
+            <button class="button blue open-chatgpt" data-prompt="characterPrompt" data-image="drawing" type="button">帶入草圖與提示詞</button>
           </div>
           <p class="status-line" id="characterStatus" aria-live="polite">開啟後提示詞會自動帶入；到 ChatGPT 按一次貼上即可附加草圖。</p>
         </div>
@@ -172,7 +176,7 @@
           <div class="action-row">
             <button class="button yellow-button" id="refreshGridPrompt" type="button">更新提示詞</button>
             <button class="button white" data-copy="gridPrompt" type="button">複製提示詞</button>
-            <button class="button black open-chatgpt" data-prompt="gridPrompt" type="button">複製並開啟 ChatGPT ↗</button>
+            <button class="button black open-chatgpt" data-prompt="gridPrompt" type="button">複製並開啟 ChatGPT</button>
           </div>
           <p class="status-line light-text" id="gridStatus" aria-live="polite">完成後下載九宮格 PNG，再到下一步上傳。</p>
         </div>
@@ -232,7 +236,7 @@
                 <span id="mainChoiceLabel">使用第 01 張</span>
               </div>
               <canvas id="mainPreview" width="240" height="240" aria-label="240 × 240 主圖預覽"></canvas>
-              <button class="download-one" id="downloadMain" type="button">下載主圖 PNG ↓</button>
+              <button class="download-one" id="downloadMain" type="button">下載主圖 PNG</button>
             </article>
             <article>
               <div>
@@ -241,7 +245,7 @@
                 <span id="tabChoiceLabel">使用第 01 張</span>
               </div>
               <canvas id="tabPreview" width="96" height="74" aria-label="96 × 74 小圖預覽"></canvas>
-              <button class="download-one" id="downloadTab" type="button">下載小圖 PNG ↓</button>
+              <button class="download-one" id="downloadTab" type="button">下載小圖 PNG</button>
             </article>
           </section>
           <div class="download-bar" id="downloadBar" hidden>
@@ -281,7 +285,7 @@
                 <div class="action-row">
                   <button class="button red" id="refreshProductPrompt" type="button">更新提示詞</button>
                   <button class="button white" data-copy="productPrompt" type="button">複製提示詞</button>
-                  <button class="button blue open-chatgpt" data-prompt="productPrompt" data-status="productStatus" type="button">複製並開啟 ChatGPT ↗</button>
+                  <button class="button blue open-chatgpt" data-prompt="productPrompt" data-status="productStatus" type="button">複製並開啟 ChatGPT</button>
                 </div>
                 <p class="status-line" id="productStatus">將提示詞貼到 ChatGPT，完成後把內容填入左側四個欄位。</p>
               </div>
@@ -291,6 +295,7 @@
       </section>
     </main>
 
+    <footer class="brand-footer"><a href="https://codinglu.tw/"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true"><path d="M6 16L5 3L17 10Q24 7 31 11L41 4L39 20Q44 39 23 39Q3 39 6 16Z" fill="#ff9a45" stroke="currentColor" stroke-width="2"/><ellipse cx="17" cy="21" rx="7" ry="8" fill="white" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="21" rx="5" ry="6" fill="white" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="2" fill="currentColor"/><circle cx="31" cy="21" r="2" fill="currentColor"/><path d="M23 30L26 29L25 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><strong>阿盧老師 Coding 嚕</strong></a><span>一點好奇，一點搞怪，很多動手做。</span><a href="/tutorial/line-sticker/site">繼續製作作品網站</a></footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="/tutorial/line-sticker/script.js?v=20260911-5"></script>
   </body>
