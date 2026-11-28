@@ -52,3 +52,19 @@ textarea,select,input[type="text"],input[type="search"] { border-radius:9px; fon
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 
 .minute-map b { color:#9b3900; }
+
+/* Original character vignettes accompany the activity without replacing student artwork. */
+.cat-coach { color:var(--ink); }
+.cat-coach img { display:block; width:100%; height:auto; object-fit:contain; }
+.cat-coach-draw { margin:22px 0 26px; max-width:350px; }
+.cat-coach-draw img { width:100%; max-height:240px; }
+.cat-coach-draw figcaption { padding:10px 0 0 14px; border-left:3px solid var(--red); }
+.cat-coach-draw strong { display:block; font-size:17px; font-weight:900; }
+.cat-coach-draw span { display:block; margin-top:5px; font-size:14px; line-height:1.8; color:#555b61; }
+.cat-coach-ideas,.cat-coach-done { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:28px; align-items:center; padding:18px 28px; margin:26px 0 30px; background:var(--paper); border:var(--line); border-radius:14px; box-shadow:4px 4px 0 var(--ink); }
+.cat-coach h3 { margin:0 0 10px; font-size:24px; line-height:1.5; }
+.cat-coach p { margin-bottom:0; font-size:16px; line-height:1.9; }
+.cat-coach .kicker { margin-bottom:10px; font-size:12px; }
+.cat-coach-done { background:#f3f8df; margin-top:36px; }
+.download-bar[hidden] + .cat-coach-done { display:none; }
+@media(max-width:760px) { .cat-coach-draw { max-width:320px; margin:24px auto; }.cat-coach-ideas,.cat-coach-done { grid-template-columns:minmax(0,1fr); gap:14px; padding:20px; }.cat-coach-ideas img,.cat-coach-done img { width:min(100%,300px); margin:auto; }.cat-coach h3 { font-size:22px; } }
